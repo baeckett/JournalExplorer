@@ -1,0 +1,14 @@
+{
+  "journal_title": "Sample Humanities & Social Sciences Yearbook",
+  "journal_subtitle": "Interactive authors, disciplines, themes, statistics & social network workbench.",
+  "issn": "ISSN 2026-0001",
+  "publisher": "Open Academic Press",
+  "homepage_url": "https://example.org/journal",
+  "preset": "archival_paper",
+  "color_primary": "#5C2E0E",
+  "color_accent": "#A0522D",
+  "color_bg": "#FAF6EC",
+  "metadata_path": "sample_metadata.csv",
+  "pdf_root": "",
+  "extract_pdfs": false
+}

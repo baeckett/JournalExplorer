@@ -1,0 +1,5 @@
+"""JournalExplorer — Open-Source Academic Journal Archive Explorer & Studio."""
+__version__ = "1.0.0"
+__author__ = "Marius Ion Bența"
+__email__ = "contact@netanalysis.co.uk"
+__orcid__ = "0000-0002-8930-1090"

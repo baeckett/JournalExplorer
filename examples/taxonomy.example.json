@@ -1,0 +1,10 @@
+{
+  "Phenomenology": ["\\bphenomenolog\\w*", "\\bfenomenolog\\w*"],
+  "Hermeneutics": ["\\bhermeneutic\\w*"],
+  "Ethics": ["\\bethic\\w*", "\\bmoral\\w*", "\\betic\\w*"],
+  "Artificial Intelligence": ["\\bartificial intelligence\\b", "\\balgorithm\\w*", "\\bgenerative ai\\b"],
+  "Cultural Heritage": ["\\bcultural heritage\\b", "\\bpatrimoni\\w*"],
+  "Rural Communities": ["\\brural\\w*", "\\bvillage\\w*", "\\bpeasant\\w*"],
+  "Social Cohesion": ["\\bsocial cohesion\\b", "\\bsolidarit\\w*", "\\bcommunity trust\\b"],
+  "Constitutional Law": ["\\bconstitutional\\w*", "\\bpublic institutions?\\b", "\\bdata protection\\b"]
+}

@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+message: "If you use JournalExplorer for your academic journal or research, please cite it as below."
+title: "JournalExplorer: Open-Source Desktop Studio & Interactive Scholarly Archive Explorer"
+version: "1.0.0"
+doi: "10.5281/zenodo.24842387"
+date-released: "2026-12-04"
+license: "MIT"
+type: software
+abstract: >-
+  JournalExplorer is an open-source desktop studio and static web application
+  generator for academic journals, developed by Marius Ion Bența and first
+  deployed in production on humanistica.ro (Yearbook of the “George Barițiu”
+  Institute of History of Cluj-Napoca — Series HUMANISTICA). It mines local
+  PDF archives and bibliographic metadata (CSV, BibTeX, JSON) to extract
+  canonical themes, disciplines, author profiles, publication statistics, and
+  1-mode / 2-mode scholarly social networks (with GraphML exports compatible
+  with Agna and Gephi), outputting a 100% static interactive web explorer.
+keywords:
+  - academic journals
+  - digital humanities
+  - open access
+  - social network analysis
+  - bipartite networks
+  - bibliometrics
+  - natural language processing
+  - static web application
+  - Agna
+  - GraphML
+authors:
+  - family-names: "Bența"
+    given-names: "Marius Ion"
+    email: "contact@netanalysis.co.uk"
+    orcid: "https://orcid.org/0000-0002-8930-1090"
+    affiliation: "Department of Socio-Human Research, “George Barițiu” Institute of History of the Romanian Academy, Cluj-Napoca"
+url: "https://humanistica.ro/explorer.html"

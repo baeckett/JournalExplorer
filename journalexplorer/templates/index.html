@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{JOURNAL_TITLE}} — Explorer</title>
+<meta name="description" content="{{JOURNAL_SUBTITLE}}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..600&display=swap">
+<script>(function(){try{var t=localStorage.getItem("journalexplorer-theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/explorer.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to contents</a>
+<div class="page explorer-page">
+<header class="header" style="grid-template-columns:1fr;text-align:center;">
+  <div class="masthead">
+    <a href="{{HOMEPAGE_URL}}">
+      <span class="m1">{{JOURNAL_PUBLISHER}} &middot; {{JOURNAL_ISSN}}</span>
+      <span class="m2">{{JOURNAL_TITLE}}</span>
+    </a>
+  </div>
+</header>
+<nav aria-label="Primary">
+  <ul class="menu">
+    <li><a href="{{HOMEPAGE_URL}}">Journal Homepage</a></li>
+    <li><a href="#themes">Disciplines &amp; Themes</a></li>
+    <li><a href="#authors">Authors</a></li>
+    <li><a href="#networks">Networks</a></li>
+    <li><a href="#stats">Statistics</a></li>
+    <li><a href="#articles">Articles</a></li>
+  </ul>
+</nav>
+<main id="main">
+  <div class="explorer-hero">
+    <div>
+      <h1>{{JOURNAL_TITLE}} Explorer</h1>
+      <p class="explorer-sub">{{JOURNAL_SUBTITLE}}</p>
+    </div>
+    <div class="explorer-search-wrap">
+      <input type="search" id="exp-search" class="explorer-search" placeholder="Search authors, themes, titles, or DOIs..." aria-label="Search authors, themes, titles, or DOIs">
+      <button type="button" id="exp-search-clear" class="explorer-search-clear" aria-label="Clear search" hidden>&times;</button>
+    </div>
+  </div>
+
+  <div class="kpi-grid" id="kpi-grid">
+    <div class="kpi-card"><div class="kpi-val" id="kpi-articles">{{STAT_ARTICLES}}</div><div class="kpi-lbl">Works ({{YEAR_SPAN}})</div></div>
+    <div class="kpi-card"><div class="kpi-val" id="kpi-authors">{{STAT_AUTHORS}}</div><div class="kpi-lbl">Authors</div></div>
+    <div class="kpi-card"><div class="kpi-val" id="kpi-themes">{{STAT_THEMES}}</div><div class="kpi-lbl">Recurring Themes</div></div>
+    <div class="kpi-card"><div class="kpi-val" id="kpi-coauth">{{STAT_COAUTH}}</div><div class="kpi-lbl">Co-Authorship Links</div></div>
+  </div>
+
+  <div class="disc-bar" id="disc-bar" role="group" aria-label="Filter by discipline"></div>
+
+  <div class="mode-tabs" role="tablist" aria-label="Explorer views">
+    <button type="button" class="mode-tab" role="tab" data-tab="themes" aria-selected="true">Disciplines &amp; Themes</button>
+    <button type="button" class="mode-tab" role="tab" data-tab="authors" aria-selected="false">Authors Directory</button>
+    <button type="button" class="mode-tab" role="tab" data-tab="networks" aria-selected="false">Co-Authorship &amp; Theme Network</button>
+    <button type="button" class="mode-tab" role="tab" data-tab="stats" aria-selected="false">Statistics &amp; Charts</button>
+    <button type="button" class="mode-tab" role="tab" data-tab="articles" aria-selected="false">Article Browser</button>
+  </div>
+
+  <div class="workspace" id="explorer-workspace">
+    <div id="left-col"><div class="panel"><p class="panel-note">Loading journal corpus…</p></div></div>
+    <aside id="right-col" class="inspector" aria-label="Detail inspector">
+      <div class="panel"><p class="panel-note">Select a discipline, theme, author, or network node to inspect details.</p></div>
+    </aside>
+  </div>
+</main>
+<footer class="footer">
+  <p class="f-journal">{{JOURNAL_TITLE}} &middot; {{JOURNAL_ISSN}} &middot; {{JOURNAL_PUBLISHER}}</p>
+  <p>Powered by <strong>JournalExplorer</strong> (by Marius Ion Bența &middot; Open-Source Academic Archive Explorer)</p>
+</footer>
+</div>
+<div id="author-popover" class="author-popover" role="tooltip" hidden></div>
+<script src="js/ui.js" defer></script>
+<script src="js/explorer.js" defer></script>
+</body>
+</html>

@@ -52,7 +52,7 @@ pip install pypdf networkx
 
 ### Downloading JournalExplorer
 ```bash
-git clone https://github.com/YOUR-USERNAME/JournalExplorer.git
+git clone https://github.com/baeckett/JournalExplorer.git
 cd JournalExplorer
 ```
 Or download the ZIP archive from GitHub / Zenodo and unzip it anywhere on your computer.

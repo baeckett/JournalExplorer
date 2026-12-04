@@ -1,0 +1,35 @@
+{
+  "title": "JournalExplorer: Open-Source Desktop Studio & Interactive Scholarly Archive Explorer",
+  "version": "1.0.0",
+  "description": "JournalExplorer is an open-source desktop studio and static web application generator for academic journals, developed by Marius Ion Bența. It transforms any academic journal archive (CSV, BibTeX, or JSON metadata plus optional local PDFs) into a 100% static interactive web explorer featuring disciplines, canonical themes, author profile cards, bibliometric charts, semantic article recommendations, and 1-mode / 2-mode scholarly social networks with Agna- and Gephi-compatible GraphML exports.",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "mit",
+  "creators": [
+    {
+      "name": "Bența, Marius Ion",
+      "affiliation": "Department of Socio-Human Research, “George Barițiu” Institute of History of the Romanian Academy, Cluj-Napoca",
+      "orcid": "0000-0002-8930-1090"
+    }
+  ],
+  "keywords": [
+    "academic journals",
+    "digital humanities",
+    "bibliometrics",
+    "social network analysis",
+    "bipartite networks",
+    "open access",
+    "natural language processing",
+    "Agna",
+    "GraphML",
+    "static web application"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://humanistica.ro/explorer.html",
+      "relation": "isSupplementTo",
+      "resource_type": "software",
+      "scheme": "url"
+    }
+  ]
+}

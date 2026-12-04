@@ -12,7 +12,7 @@ requires-python = ">=3.10"
 authors = [
     {name = "Marius Ion Bența", email = "contact@netanalysis.co.uk"},
 ]
-urls = {Homepage = "https://humanistica.ro/explorer.html"}
+urls = {Homepage = "https://humanistica.ro/explorer.html", Repository = "https://github.com/baeckett/JournalExplorer"}
 dependencies = []
 
 [project.optional-dependencies]

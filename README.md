@@ -37,7 +37,7 @@ A local 4-step graphical wizard with built-in tooltips on every field and option
 ### 1. Install
 JournalExplorer's core engine runs on **standard Python 3.10+ with zero external dependencies**.
 ```bash
-git clone https://github.com/YOUR-USERNAME/JournalExplorer.git
+git clone https://github.com/baeckett/JournalExplorer.git
 cd JournalExplorer
 # Optional: install pypdf (for PDF full-text mining) and networkx (for spring layouts & betweenness centrality)
 pip install -r requirements.txt

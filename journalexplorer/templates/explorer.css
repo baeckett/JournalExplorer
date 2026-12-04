@@ -651,6 +651,25 @@
   margin: 0;
 }
 .ap-themes strong { color: var(--text); }
+.author-popover.article-mode { width: 370px; }
+.ap-doi {
+  display: block;
+  font-size: 0.7rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: var(--accent);
+  margin: 0 0 6px;
+  word-break: break-all;
+}
+.ap-abstract {
+  font-size: 0.74rem;
+  color: var(--text);
+  margin: 0 0 7px;
+  line-height: 1.45;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
 
 @media (max-width: 760px) {
   .stats-mini-grid { grid-template-columns: repeat(2, 1fr); }

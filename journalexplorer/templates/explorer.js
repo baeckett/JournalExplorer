@@ -145,8 +145,8 @@
       }).join(", ");
       var hasUrl = a.url && a.url !== "#";
       var titleEl = hasUrl
-        ? '<a class="art-title" href="' + esc(a.url) + '" target="_blank" rel="noopener">' + esc(a.title) + "</a>"
-        : '<button type="button" class="art-title" style="background:none;border:0;padding:0;text-align:left;cursor:pointer;font:inherit;font-weight:600;color:var(--brown)" data-inspect-article="' + esc(a.id) + '">' + esc(a.title) + "</button>";
+        ? '<a class="art-title" href="' + esc(a.url) + '" target="_blank" rel="noopener" data-article-tip="' + esc(a.id) + '">' + esc(a.title) + "</a>"
+        : '<button type="button" class="art-title" style="background:none;border:0;padding:0;text-align:left;cursor:pointer;font:inherit;font-weight:600;color:var(--brown)" data-article-tip="' + esc(a.id) + '" data-inspect-article="' + esc(a.id) + '">' + esc(a.title) + "</button>";
       html +=
         '<li class="art-item">' +
         '<div class="art-head"><span>' + a.year + (a.vol ? " &middot; Vol. " + esc(a.vol) : "") + " &middot; " + esc(a.disciplines[0] || "") + "</span><span>" + esc(a.lang.toUpperCase()) + "</span></div>" +
@@ -945,11 +945,12 @@
   function setupAuthorPopover() {
     var pop = document.getElementById("author-popover");
     if (!pop) return;
-    var activeName = null;
+    var activeKey = null;
 
-    function fillPopover(name) {
+    function fillAuthorPopover(name) {
       var au = state.authorByName[name];
       if (!au) return false;
+      pop.classList.remove("article-mode");
       var span = au.years[0] === au.years[au.years.length - 1] ? String(au.years[0]) : au.years[0] + "–" + au.years[au.years.length - 1];
       var aCnt = au.articles_count != null ? au.articles_count : au.count;
       var rCnt = au.reviews_count || 0;
@@ -963,10 +964,39 @@
       return true;
     }
 
+    function fillArticlePopover(artId) {
+      var a = state.articleById[artId];
+      if (!a) return false;
+      pop.classList.add("article-mode");
+      var orcids = [];
+      (a.authors || []).forEach(function (auName) {
+        var auObj = state.authorByName[auName];
+        if (auObj && auObj.orcid && orcids.indexOf(auObj.orcid) === -1) {
+          orcids.push(auObj.orcid);
+        }
+      });
+      var metaBits = [];
+      if (a.year) metaBits.push(String(a.year));
+      if (a.vol) metaBits.push("Vol. " + a.vol);
+      if (a.pages) metaBits.push("pp. " + a.pages);
+      if (a.lang) metaBits.push(String(a.lang).toUpperCase());
+
+      pop.innerHTML =
+        '<p class="ap-name">' + esc(a.title) + "</p>" +
+        (a.title_en && a.title_en !== a.title ? '<p class="ap-affil"><em>' + esc(a.title_en) + "</em></p>" : "") +
+        (a.authors && a.authors.length ? '<p class="ap-affil"><strong>' + esc(a.authors.join(", ")) + "</strong></p>" : "") +
+        (orcids.length ? '<span class="ap-orcid">ORCID: ' + esc(orcids.join(" · ")) + "</span>" : "") +
+        '<div class="ap-stats"><span>' + esc(metaBits.join(" · ")) + "</span></div>" +
+        (a.doi ? '<span class="ap-doi">DOI: ' + esc(a.doi) + "</span>" : "") +
+        (a.abstract ? '<p class="ap-abstract">' + esc(a.abstract) + "</p>" : "") +
+        (a.keywords && a.keywords.length ? '<p class="ap-themes"><strong>Keywords:</strong> ' + esc(a.keywords.slice(0, 6).join(", ")) + "</p>" : "");
+      return true;
+    }
+
     function positionPopover(x, y) {
       var pad = 14;
-      var pw = pop.offsetWidth || 310;
-      var ph = pop.offsetHeight || 140;
+      var pw = pop.offsetWidth || 320;
+      var ph = pop.offsetHeight || 160;
       var left = x + pad;
       var top = y + pad;
       if (left + pw > window.innerWidth - 12) left = Math.max(12, x - pw - pad);
@@ -975,16 +1005,27 @@
       pop.style.top = top + "px";
     }
 
-    document.addEventListener("mouseover", function (ev) {
-      var el = ev.target && ev.target.closest ? ev.target.closest("[data-author-tip]") : null;
-      if (!el) return;
-      var name = el.getAttribute("data-author-tip");
-      if (name !== activeName) {
-        if (!fillPopover(name)) return;
-        activeName = name;
+    function findTipTarget(node) {
+      return node && node.closest ? node.closest("[data-author-tip], [data-article-tip]") : null;
+    }
+
+    function showFor(el, x, y) {
+      var artId = el.getAttribute("data-article-tip");
+      var auName = el.getAttribute("data-author-tip");
+      var key = artId ? "art:" + artId : "au:" + auName;
+      if (key !== activeKey) {
+        var ok = artId ? fillArticlePopover(artId) : fillAuthorPopover(auName);
+        if (!ok) return;
+        activeKey = key;
       }
       pop.hidden = false;
-      positionPopover(ev.clientX, ev.clientY);
+      positionPopover(x, y);
+    }
+
+    document.addEventListener("mouseover", function (ev) {
+      var el = findTipTarget(ev.target);
+      if (!el) return;
+      showFor(el, ev.clientX, ev.clientY);
     });
 
     document.addEventListener("mousemove", function (ev) {
@@ -993,30 +1034,26 @@
     });
 
     document.addEventListener("mouseout", function (ev) {
-      var el = ev.target && ev.target.closest ? ev.target.closest("[data-author-tip]") : null;
+      var el = findTipTarget(ev.target);
       if (!el) return;
-      var rel = ev.relatedTarget && ev.relatedTarget.closest ? ev.relatedTarget.closest("[data-author-tip]") : null;
+      var rel = findTipTarget(ev.relatedTarget);
       if (rel === el) return;
       pop.hidden = true;
-      activeName = null;
+      activeKey = null;
     });
 
     document.addEventListener("focusin", function (ev) {
-      var el = ev.target && ev.target.closest ? ev.target.closest("[data-author-tip]") : null;
+      var el = findTipTarget(ev.target);
       if (!el) return;
-      var name = el.getAttribute("data-author-tip");
-      if (!fillPopover(name)) return;
-      activeName = name;
       var r = el.getBoundingClientRect();
-      pop.hidden = false;
-      positionPopover(r.left, r.bottom);
+      showFor(el, r.left, r.bottom);
     });
 
     document.addEventListener("focusout", function (ev) {
-      var el = ev.target && ev.target.closest ? ev.target.closest("[data-author-tip]") : null;
+      var el = findTipTarget(ev.target);
       if (!el) return;
       pop.hidden = true;
-      activeName = null;
+      activeKey = null;
     });
   }
 

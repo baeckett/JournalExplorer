@@ -374,6 +374,10 @@ def generate_explorer(
 
         related = [{"id": records[r_i]["id"], "score": round(sv, 3)} for r_i, sv in related_all[idx]]
 
+        raw_abs = re.sub(r"\s+", " ", rec.get("abstract") or "").strip()
+        if len(raw_abs) > 340:
+            raw_abs = raw_abs[:340].rsplit(" ", 1)[0].rstrip(",;:- ") + "…"
+
         art = {
             "id": rec["id"],
             "year": rec["year"],
@@ -392,6 +396,8 @@ def generate_explorer(
             "keywords": chosen_themes,
             "related": related,
         }
+        if raw_abs:
+            art["abstract"] = raw_abs
         articles_out.append(art)
 
         y = art["year"]

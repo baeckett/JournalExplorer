@@ -1,0 +1,30 @@
+# JournalExplorer: Open-Source Desktop Studio & Scholarly Archive Explorer
+
+> JournalExplorer is a zero-dependency Python engine, guided desktop Studio, headless CLI, and MCP server that transforms any academic journal archive (CSV, BibTeX, JSON + optional local PDFs) into a 100% static interactive web application (v1.0.0, MIT License). Developed by Marius Ion Bența and first installed in production on https://humanistica.ro/explorer.html.
+
+## Agent & LLM Documentation
+- [JournalExplorer for AI Agents](AGENTS.md): Complete guide for AI models, CLI recipes, JSON schemas, deterministic exit codes, MCP server setup, and token-saving tips.
+- [User Manual](USER_MANUAL.md): Comprehensive 10-section guide for journal editors, librarians, and researchers.
+- [Project Overview](README.md): Features, quickstart, and static hosting guides (cPanel/FTP, GitHub Pages, Netlify).
+- [Sample Config](sample_journal/journal_config.json) & [Sample CSV](sample_journal/sample_metadata.csv): Ready-to-run 12-article test archive.
+- [Taxonomy Example](examples/taxonomy.example.json) & [Author Aliases Example](examples/author_aliases.example.json): Starter NLP customization templates.
+
+## Core Capabilities
+- **Capabilities & Introspection**: `python3 -m journalexplorer.cli capabilities --json` (self-describing manifest of supported formats, presets, optional packages, and config schema).
+- **Pre-Flight Validation**: `python3 -m journalexplorer.cli validate <file> --json` (checks `.csv`, `.bib`, `.json`, or `journal_config.json` for missing files, empty titles/years/authors, duplicate IDs, and diagnostics).
+- **Token-Efficient Inspection**: `python3 -m journalexplorer.cli inspect <file> --top 10 --json` (corpus counts, year span, languages, disciplines, co-authorships, and top-N authors/keywords without writing output files).
+- **Static Web App Generation**: `python3 -m journalexplorer.cli build --config <cfg> --out <dir> --json` (computes TF-IDF semantic similarity, themes, author profiles, 1-mode & 2-mode SNA networks, GraphML exports for Agna/Gephi, and a 100% static HTML/CSS/JS site).
+- **Native Model Context Protocol (MCP)**: `python3 -m journalexplorer.cli mcp` (zero-dependency JSON-RPC 2.0 stdio server for Claude, Cursor, Copilot, and Antigravity).
+- **Guided Desktop Studio**: `python3 studio.py` (local 4-step browser GUI with tooltips and one-click preview).
+
+## Canonical Invocation
+```bash
+# Headless CLI (zero required dependencies, Python 3.10+):
+python3 -m journalexplorer.cli <command> [options]
+
+# Or via installed console script:
+journalexplorer <command> [options]
+```
+
+## Citation
+Bența, M. I. (2026). JournalExplorer: Open-Source Desktop Studio & Interactive Scholarly Archive Explorer (Version 1.0.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.24842387

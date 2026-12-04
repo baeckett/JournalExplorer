@@ -49,10 +49,27 @@ python3 studio.py
 ```
 Your default browser will open automatically to the **JournalExplorer Studio** (`http://127.0.0.1:8765`). Hover or focus any **`?`** icon for field help, and click **"Generate Web App"** right away to test the bundled sample journal!
 
-### 3. Command-Line Usage (Optional)
+### 3. Command-Line Usage & AI Agents / MCP Support
+JournalExplorer provides a headless, non-interactive CLI with structured `--json` output, deterministic exit codes (`0`/`1`/`2`/`3`), and a built-in **zero-dependency MCP server** for Claude, Cursor, GitHub Copilot, and Antigravity:
+
 ```bash
-python3 -m journalexplorer.cli build --config sample_journal/journal_config.json --out dist_sample
+# Self-describing capability manifest
+python3 -m journalexplorer.cli capabilities --json
+
+# Pre-flight validate a metadata file or config
+python3 -m journalexplorer.cli validate sample_journal/journal_config.json --json
+
+# Token-efficient archive summary
+python3 -m journalexplorer.cli inspect sample_journal/sample_metadata.csv --top 10 --json
+
+# Headless static web app build
+python3 -m journalexplorer.cli build --config sample_journal/journal_config.json --out dist_sample --json
+
+# Launch native Model Context Protocol (MCP) JSON-RPC 2.0 stdio server
+python3 -m journalexplorer.cli mcp
 ```
+
+- See [**`llms.txt`**](llms.txt) for LLM discovery and [**`AGENTS.md`**](AGENTS.md) for AI agent recipes, schemas, and MCP setup.
 
 ---
 
